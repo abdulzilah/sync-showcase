@@ -2,6 +2,8 @@
 
 Sync Partners (Sync) is a bilingual (English and Arabic, right-to-left aware) restaurant operations and direct-ordering platform for the Syrian and Lebanese market. This repository explains how it is designed. It contains documentation, diagrams and a small interactive demo. The product's source code is private.
 
+> **Live demo: [Sync Center, offline queue and conflict resolution](https://abdulzilah.github.io/sync-showcase/demo/sync-center/)** (runs in the browser, no install)
+
 | | |
 |---|---|
 | **Product** | Restaurant operations: orders, menus, tabs, tables, kitchen, delivery, reports, direct customer ordering |
@@ -113,7 +115,9 @@ The reasoning: a free tier lowers the barrier to starting, order caps tie cost t
 
 ## 5. The conflict-resolution demo
 
-**[`demo/sync-center/index.html`](demo/sync-center/index.html)** is a self-contained, interactive simulation. Open the file in a browser: there is no build step and no network access. It runs a client, an encrypted queue and a fake server entirely in the page, with mock data only.
+**Live demo: [https://abdulzilah.github.io/sync-showcase/demo/sync-center/](https://abdulzilah.github.io/sync-showcase/demo/sync-center/)**
+
+The demo ([`demo/sync-center/index.html`](demo/sync-center/index.html)) is a self-contained, interactive simulation. It also runs by opening the file locally in a browser: there is no build step and no network access. It runs a client, an encrypted queue and a fake server entirely in the page, with mock data only.
 
 ![Sync Center demo showing a conflict](docs/sync-center-demo.png)
 

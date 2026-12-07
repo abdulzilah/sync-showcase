@@ -6,6 +6,7 @@ An interactive, self-contained simulation of an offline write queue and its reco
 
 No build step, no dependencies, no network.
 
+- **Live demo:** [https://abdulzilah.github.io/sync-showcase/demo/sync-center/](https://abdulzilah.github.io/sync-showcase/demo/sync-center/)
 - **Easiest:** open [`sync-center/index.html`](sync-center/index.html) directly in a modern browser (double-click the file).
 - **Or serve the folder:** `cd demo/sync-center && python3 -m http.server 8080`, then visit http://localhost:8080.
 
@@ -56,6 +57,6 @@ Everything. The "server" is a JavaScript object in the page; latency is artifici
 
 The code is MIT licensed; see the repository `LICENSE`.
 
-## Publishing as a page later (optional)
+## Hosting
 
-The folder is static, so GitHub Pages can serve it as-is. Pages is not configured.
+The folder is static and is served by GitHub Pages from the `main` branch at [https://abdulzilah.github.io/sync-showcase/demo/sync-center/](https://abdulzilah.github.io/sync-showcase/demo/sync-center/). All asset paths are relative, and the page is served over HTTPS, so the browser's Web Crypto API (AES-256-GCM) is available.
