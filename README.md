@@ -172,6 +172,7 @@ This repository is an explainer. The Sync apps and backend are closed source and
 - Product: https://syncpartners.online
 - Product demo: https://partners.syncpartners.online/demo
 - Case studies: https://syncpartners.online/case-study · https://syncpartners.online/case-study-verification · https://syncpartners.online/case-study-continuity
+- LinkedIn: [linkedin.com/in/abdulelah-alsbiei](https://www.linkedin.com/in/abdulelah-alsbiei)
 
 ---
 
