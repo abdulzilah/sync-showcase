@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1790" height="1290" viewBox="0 0 1790 1290">
+<defs>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/></filter>
+<marker id="a-https" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#374151"/></marker>
+<marker id="s-https" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#374151"/></marker>
+<marker id="a-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+<marker id="s-async" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#B45309"/></marker>
+<marker id="a-offline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+<marker id="s-offline" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#0F766E"/></marker>
+<marker id="a-internal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9CA3AF"/></marker>
+<marker id="s-internal" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#9CA3AF"/></marker>
+</defs>
+<rect width="1790" height="1290" fill="#FFFFFF"/>
+<text x="30" y="38" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#111827" text-anchor="start" >Sync Partners: system design at a glance</text>
+<text x="30" y="58" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="start" >Restaurant operations platform, offline-first. High-level components and data flows only; no endpoints, schemas or account details.</text>
+<rect x="30" y="100" width="520" height="900" rx="14" fill="#EEF4FF" stroke="#3B6FD4" stroke-width="1.8"/>
+<text x="46" y="126" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#3B6FD4" text-anchor="start" >CLIENTS</text>
+<rect x="770" y="100" width="520" height="900" rx="14" fill="#F3EFFF" stroke="#6B4FD0" stroke-width="1.8"/>
+<text x="786" y="126" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6B4FD0" text-anchor="start" >BACKEND  (NestJS / Node.js)</text>
+<rect x="1390" y="100" width="360" height="400" rx="14" fill="#FFF6E5" stroke="#D98A00" stroke-width="1.8"/>
+<text x="1406" y="126" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#D98A00" text-anchor="start" >FIREBASE</text>
+<rect x="1390" y="640" width="360" height="160" rx="14" fill="#F2F3F5" stroke="#6B7280" stroke-width="1.8"/>
+<text x="1406" y="666" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#6B7280" text-anchor="start" >EXTERNAL SERVICE</text>
+<rect x="50" y="140" width="480" height="520" rx="11" fill="#FFFFFF" stroke="#3B6FD4" stroke-width="1.5"/>
+<text x="66" y="165" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A" text-anchor="start" >Manager app (Flutter, one codebase)</text>
+<text x="66" y="183" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Web PWA · Android · iOS · Windows · macOS · Linux</text>
+<rect x="65" y="205" width="450" height="60" rx="9" fill="#FFFFFF" stroke="#3B6FD4" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="65" y="205" width="6" height="60" rx="3" fill="#3B6FD4"/>
+<text x="83" y="229" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Feature modules</text>
+<text x="83" y="248" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Orders · menu · tabs · tables · kitchen · delivery · reports</text>
+<rect x="65" y="280" width="450" height="365" rx="14" fill="#E8F8F5" stroke="#14907A" stroke-width="1.8" stroke-dasharray="8 5"/>
+<text x="81" y="306" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#14907A" text-anchor="start" >OFFLINE LAYER</text>
+<rect x="80" y="315" width="190" height="75" rx="9" fill="#FFFFFF" stroke="#14907A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="80" y="315" width="6" height="75" rx="3" fill="#14907A"/>
+<text x="98" y="339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Encrypted write queue</text>
+<text x="98" y="358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >AES-256-GCM rows,</text>
+<text x="98" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >bounded, ordered</text>
+<rect x="310" y="315" width="190" height="75" rx="9" fill="#FFFFFF" stroke="#14907A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="310" y="315" width="6" height="75" rx="3" fill="#14907A"/>
+<text x="328" y="339" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Sync engine</text>
+<text x="328" y="358" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >backoff · idempotent replay</text>
+<text x="328" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >delta pull</text>
+<rect x="80" y="420" width="190" height="75" rx="9" fill="#FFFFFF" stroke="#14907A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="80" y="420" width="6" height="75" rx="3" fill="#14907A"/>
+<text x="98" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Secure key storage</text>
+<text x="98" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >queue key held in the</text>
+<text x="98" y="479" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >platform keystore</text>
+<rect x="310" y="420" width="190" height="75" rx="9" fill="#FFFFFF" stroke="#14907A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="310" y="420" width="6" height="75" rx="3" fill="#14907A"/>
+<text x="328" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Local cache</text>
+<text x="328" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >versioned snapshots,</text>
+<text x="328" y="479" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >sync cursors</text>
+<rect x="80" y="525" width="420" height="100" rx="9" fill="#FFFFFF" stroke="#14907A" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="80" y="525" width="6" height="100" rx="3" fill="#14907A"/>
+<text x="98" y="549" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Sync Center</text>
+<text x="98" y="568" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Review UI: pending · retrying · conflict · manual review</text>
+<text x="98" y="584" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Resolve with  Keep mine  /  Use server</text>
+<path d="M 270 352 L 310 352" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<path d="M 175 420 L 175 390" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<path d="M 405 390 L 405 420" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" marker-start="url(#s-internal)" stroke-linejoin="round"/>
+<path d="M 405 495 L 405 525" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<path d="M 290 265 L 290 315" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#a-offline)" stroke-linejoin="round"/>
+<text x="300" y="297" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" text-anchor="start" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">queued while offline</text>
+<text x="300" y="297" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" text-anchor="start" fill="#0F766E">queued while offline</text>
+<rect x="50" y="690" width="480" height="90" rx="9" fill="#FFFFFF" stroke="#3B6FD4" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="50" y="690" width="6" height="90" rx="3" fill="#3B6FD4"/>
+<text x="68" y="714" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Customer app (PWA)</text>
+<text x="68" y="733" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Public menu, ordering and order tracking via QR / link</text>
+<text x="68" y="749" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Installable web app</text>
+<rect x="50" y="800" width="480" height="80" rx="9" fill="#FFFFFF" stroke="#3B6FD4" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="50" y="800" width="6" height="80" rx="3" fill="#3B6FD4"/>
+<text x="68" y="824" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Telegram bot</text>
+<text x="68" y="843" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Ordering channel inside the Telegram chat app</text>
+<rect x="50" y="900" width="480" height="80" rx="9" fill="#FFFFFF" stroke="#3B6FD4" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="50" y="900" width="6" height="80" rx="3" fill="#3B6FD4"/>
+<text x="68" y="924" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Superadmin portal</text>
+<text x="68" y="943" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Platform operator console (restaurants, plans, verification)</text>
+<rect x="790" y="140" width="90" height="840" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="790" y="140" width="6" height="840" rx="3" fill="#6B4FD0"/>
+<g transform="translate(842 560) rotate(-90)"><text x="0" y="0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">API layer</text><text x="0" y="18" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#4B5563" text-anchor="middle">authentication · role checks · restaurant (tenant) scoping</text></g>
+<rect x="920" y="140" width="350" height="130" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="140" width="6" height="130" rx="3" fill="#6B4FD0"/>
+<text x="938" y="164" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Sync service</text>
+<text x="938" y="183" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Idempotency store · version checks</text>
+<text x="938" y="199" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Delta feed with cursors and tombstones</text>
+<path d="M 880 180 L 920 180" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<rect x="920" y="300" width="350" height="90" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="300" width="6" height="90" rx="3" fill="#6B4FD0"/>
+<text x="938" y="324" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Price-lock service</text>
+<text x="938" y="343" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Issues short-lived locks for offline</text>
+<text x="938" y="359" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >cash orders; revalidates on replay</text>
+<path d="M 880 340 L 920 340" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<rect x="920" y="420" width="350" height="110" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="420" width="6" height="110" rx="3" fill="#6B4FD0"/>
+<text x="938" y="444" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Domain modules</text>
+<text x="938" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Orders · menu · inventory · reservations</text>
+<text x="938" y="479" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Customers · reports · staff roles</text>
+<path d="M 880 460 L 920 460" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<rect x="920" y="560" width="350" height="90" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="560" width="6" height="90" rx="3" fill="#6B4FD0"/>
+<text x="938" y="584" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Notification service</text>
+<text x="938" y="603" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Builds and dispatches push messages</text>
+<text x="938" y="619" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >and order-status notifications</text>
+<path d="M 880 600 L 920 600" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<rect x="920" y="680" width="350" height="90" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="680" width="6" height="90" rx="3" fill="#6B4FD0"/>
+<text x="938" y="704" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Gemini service</text>
+<text x="938" y="723" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Backend-only AI service. Not exposed</text>
+<text x="938" y="739" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >as a feature in the client apps.</text>
+<path d="M 880 720 L 920 720" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<rect x="920" y="800" width="350" height="180" rx="9" fill="#FFFFFF" stroke="#6B4FD0" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="920" y="800" width="6" height="180" rx="3" fill="#6B4FD0"/>
+<text x="938" y="824" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Database</text>
+<text x="938" y="843" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >System of record for restaurants,</text>
+<text x="938" y="859" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >menus, orders and sync state</text>
+<path d="M 880 840 L 920 840" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<path d="M 1095 270 L 1095 300" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<text x="1105" y="290" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="start" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">8  revalidate on replay</text>
+<text x="1105" y="290" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="start" fill="#4B5563">8  revalidate on replay</text>
+<rect x="1410" y="150" width="320" height="140" rx="9" fill="#FFFFFF" stroke="#D98A00" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="1410" y="150" width="6" height="140" rx="3" fill="#D98A00"/>
+<text x="1428" y="174" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Hosting</text>
+<text x="1428" y="193" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Serves the web builds:</text>
+<text x="1428" y="209" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >manager PWA and customer PWA</text>
+<text x="1428" y="225" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >(static assets over HTTPS)</text>
+<rect x="1410" y="320" width="320" height="140" rx="9" fill="#FFFFFF" stroke="#D98A00" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="1410" y="320" width="6" height="140" rx="3" fill="#D98A00"/>
+<text x="1428" y="344" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Cloud Messaging (FCM)</text>
+<text x="1428" y="363" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Push delivery to web, Android</text>
+<text x="1428" y="379" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >and iOS clients</text>
+<text x="1428" y="395" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >(order alerts, sync prompts)</text>
+<rect x="1410" y="680" width="320" height="90" rx="9" fill="#FFFFFF" stroke="#6B7280" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="1410" y="680" width="6" height="90" rx="3" fill="#6B7280"/>
+<text x="1428" y="704" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="start" >Gemini API (Google)</text>
+<text x="1428" y="723" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >Hosted model API called by</text>
+<text x="1428" y="739" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#4B5563" text-anchor="start" >the backend Gemini service</text>
+<path d="M 530 190 L 790 190" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" marker-start="url(#s-https)" stroke-linejoin="round"/>
+<circle cx="560" cy="190" r="11" fill="#111827"/>
+<text x="560" y="194" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="675" y="183" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">online API calls (HTTPS)</text>
+<text x="675" y="183" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">online API calls (HTTPS)</text>
+<path d="M 530 340 L 790 340" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#a-offline)" stroke-linejoin="round"/>
+<circle cx="560" cy="340" r="11" fill="#111827"/>
+<text x="560" y="344" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="675" y="332" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">replay queued writes</text>
+<text x="675" y="332" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">replay queued writes</text>
+<text x="675" y="356" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">idempotency key + base version</text>
+<text x="675" y="356" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#0F766E">idempotency key + base version</text>
+<path d="M 790 400 L 530 400" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" stroke-linejoin="round"/>
+<circle cx="760" cy="400" r="11" fill="#111827"/>
+<text x="760" y="404" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="655" y="393" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">delta pull</text>
+<text x="655" y="393" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">delta pull</text>
+<text x="655" y="417" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">cursor + tombstones</text>
+<text x="655" y="417" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#374151">cursor + tombstones</text>
+<path d="M 530 470 L 790 470" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" marker-start="url(#s-https)" stroke-linejoin="round"/>
+<circle cx="560" cy="470" r="11" fill="#111827"/>
+<text x="560" y="474" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >4</text>
+<text x="675" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">price-lock request</text>
+<text x="675" y="463" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">price-lock request</text>
+<text x="675" y="487" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">(online, before going offline)</text>
+<text x="675" y="487" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#374151">(online, before going offline)</text>
+<path d="M 530 735 L 790 735" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" marker-start="url(#s-https)" stroke-linejoin="round"/>
+<circle cx="560" cy="735" r="11" fill="#111827"/>
+<text x="560" y="739" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="675" y="728" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">orders · menu · tracking</text>
+<text x="675" y="728" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">orders · menu · tracking</text>
+<path d="M 530 840 L 790 840" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" stroke-linejoin="round"/>
+<circle cx="560" cy="840" r="11" fill="#111827"/>
+<text x="560" y="844" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="675" y="833" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">bot to API (HTTPS)</text>
+<text x="675" y="833" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">bot to API (HTTPS)</text>
+<path d="M 530 940 L 790 940" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" marker-start="url(#s-https)" stroke-linejoin="round"/>
+<circle cx="560" cy="940" r="11" fill="#111827"/>
+<text x="560" y="944" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >7</text>
+<text x="675" y="933" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">admin API calls</text>
+<text x="675" y="933" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">admin API calls</text>
+<path d="M 1270 725 L 1410 725" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" marker-start="url(#s-https)" stroke-linejoin="round"/>
+<circle cx="1300" cy="725" r="11" fill="#111827"/>
+<text x="1300" y="729" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >9</text>
+<text x="1340" y="745" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">model calls</text>
+<text x="1340" y="745" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" fill="#374151">model calls</text>
+<path d="M 1270 605 L 1350 605 L 1350 390 L 1410 390" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a-async)" stroke-linejoin="round"/>
+<circle cx="1350" cy="520" r="11" fill="#111827"/>
+<text x="1350" y="524" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >10</text>
+<text x="1372" y="560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">push</text>
+<text x="1372" y="560" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#374151">push</text>
+<path d="M 1570 150 L 1570 82 L 290 82 L 290 100" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a-async)" stroke-linejoin="round"/>
+<circle cx="930" cy="82" r="11" fill="#111827"/>
+<text x="930" y="86" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >11</text>
+<text x="1100" y="77" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">serves web builds (PWA)</text>
+<text x="1100" y="77" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="middle" fill="#374151">serves web builds (PWA)</text>
+<path d="M 1730 390 L 1768 390 L 1768 1040 L 290 1040 L 290 1000" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a-async)" stroke-linejoin="round"/>
+<circle cx="1000" cy="1040" r="11" fill="#111827"/>
+<text x="1000" y="1044" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >12</text>
+<text x="1140" y="1034" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">push delivered to devices</text>
+<text x="1140" y="1034" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" text-anchor="start" fill="#374151">push delivered to devices</text>
+<rect x="30" y="1075" width="1720" height="195" rx="12" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="48" y="1103" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800" fill="#374151" text-anchor="start" >LEGEND</text>
+<rect x="48" y="1114" width="30" height="16" rx="4" fill="#EEF4FF" stroke="#3B6FD4" stroke-width="1.5"/>
+<text x="90" y="1127" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Client apps</text>
+<rect x="48" y="1138" width="30" height="16" rx="4" fill="#E8F8F5" stroke="#14907A" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="90" y="1151" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Offline layer (inside the manager app)</text>
+<rect x="48" y="1162" width="30" height="16" rx="4" fill="#F3EFFF" stroke="#6B4FD0" stroke-width="1.5"/>
+<text x="90" y="1175" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Backend services</text>
+<rect x="48" y="1186" width="30" height="16" rx="4" fill="#FFF6E5" stroke="#D98A00" stroke-width="1.5"/>
+<text x="90" y="1199" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Firebase</text>
+<rect x="48" y="1210" width="30" height="16" rx="4" fill="#F2F3F5" stroke="#6B7280" stroke-width="1.5"/>
+<text x="90" y="1223" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >External service</text>
+<path d="M 400 1122 L 452 1122" fill="none" stroke="#374151" stroke-width="1.8" marker-end="url(#a-https)" stroke-linejoin="round"/>
+<text x="466" y="1126" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Request / response over HTTPS</text>
+<path d="M 400 1146 L 452 1146" fill="none" stroke="#0F766E" stroke-width="3.2" marker-end="url(#a-offline)" stroke-linejoin="round"/>
+<text x="466" y="1150" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Offline-queued write replay</text>
+<path d="M 400 1170 L 452 1170" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#a-async)" stroke-linejoin="round"/>
+<text x="466" y="1174" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Asynchronous, push or static delivery</text>
+<path d="M 400 1194 L 452 1194" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#a-internal)" stroke-linejoin="round"/>
+<text x="466" y="1198" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Internal wiring inside a zone</text>
+<circle cx="771" cy="1117" r="11" fill="#111827"/>
+<text x="771" y="1121" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="790" y="1121" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Replay queued writes (idempotency key, base version)</text>
+<circle cx="771" cy="1142" r="11" fill="#111827"/>
+<text x="771" y="1146" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="790" y="1146" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Delta pull (cursor, tombstones)</text>
+<circle cx="771" cy="1167" r="11" fill="#111827"/>
+<text x="771" y="1171" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="790" y="1171" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Online API calls from the manager app</text>
+<circle cx="771" cy="1192" r="11" fill="#111827"/>
+<text x="771" y="1196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >4</text>
+<text x="790" y="1196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Price-lock request while online</text>
+<circle cx="771" cy="1217" r="11" fill="#111827"/>
+<text x="771" y="1221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="790" y="1221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Customer PWA: orders, menu, tracking</text>
+<circle cx="771" cy="1242" r="11" fill="#111827"/>
+<text x="771" y="1246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="790" y="1246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Telegram bot to API</text>
+<circle cx="1261" cy="1117" r="11" fill="#111827"/>
+<text x="1261" y="1121" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >7</text>
+<text x="1280" y="1121" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Superadmin portal to API</text>
+<circle cx="1261" cy="1142" r="11" fill="#111827"/>
+<text x="1261" y="1146" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >8</text>
+<text x="1280" y="1146" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Lock revalidated when the order replays</text>
+<circle cx="1261" cy="1167" r="11" fill="#111827"/>
+<text x="1261" y="1171" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >9</text>
+<text x="1280" y="1171" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Gemini service calls the hosted model API</text>
+<circle cx="1261" cy="1192" r="11" fill="#111827"/>
+<text x="1261" y="1196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >10</text>
+<text x="1280" y="1196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Notification service to Cloud Messaging</text>
+<circle cx="1261" cy="1217" r="11" fill="#111827"/>
+<text x="1261" y="1221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >11</text>
+<text x="1280" y="1221" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Hosting serves the web builds</text>
+<circle cx="1261" cy="1242" r="11" fill="#111827"/>
+<text x="1261" y="1246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" >12</text>
+<text x="1280" y="1246" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#374151" text-anchor="start" >Push delivered to devices</text>
+<text x="48" y="1257" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start" >Zones are logical groupings, not deployment boundaries. The Gemini service is an internal backend component only.</text>
+</svg>

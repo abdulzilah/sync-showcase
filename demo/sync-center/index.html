@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync Center demo: offline queue and conflict resolution</title>
+<style>
+  :root{
+    --bg:#F4F6FA; --card:#fff; --ink:#111827; --muted:#6B7280; --line:#E5E7EB;
+    --blue:#2F5FD0; --teal:#0F766E; --amber:#B45309; --red:#B91C1C; --green:#15803D; --violet:#6B4FD0;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{background:#0F172A;color:#fff;padding:14px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  header h1{font-size:17px;margin:0;font-weight:700}
+  header .sub{color:#94A3B8;font-size:12.5px}
+  .spacer{flex:1}
+  .toggle{display:flex;align-items:center;gap:10px;background:#1E293B;padding:6px 12px;border-radius:999px}
+  .switch{position:relative;width:46px;height:24px;background:#B91C1C;border-radius:999px;cursor:pointer;border:0;transition:.2s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:.2s}
+  .switch.on{background:#15803D}.switch.on::after{left:25px}
+  .pill{font-weight:700;font-size:12.5px;letter-spacing:.3px}
+  button.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+  button.btn:hover{background:#F3F4F6}
+  button.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.btn.primary:hover{background:#2650B3}
+  button.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+  button.btn.warn{color:var(--red);border-color:#FCA5A5}
+  button.btn.small{padding:3px 9px;font-size:12.5px}
+  button.btn:disabled{opacity:.45;cursor:not-allowed}
+  header button.btn{background:#1E293B;border-color:#334155;color:#E2E8F0}
+  header button.btn:hover{background:#334155}
+  main{display:grid;grid-template-columns:minmax(250px,300px) minmax(380px,1.5fr) minmax(280px,1fr);gap:16px;padding:16px 22px;align-items:start}
+  @media (max-width:1100px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 10px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .num{background:#111827;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+  .guide ol{margin:0;padding:0;list-style:none}
+  .guide li{display:flex;gap:10px;padding:7px 8px;border-radius:8px;align-items:flex-start;color:var(--muted)}
+  .guide li .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#fff}
+  .guide li.done{color:var(--ink)}
+  .guide li.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .guide li.current{background:#EEF4FF;color:var(--ink)}
+  .guide li.current .dot{border-color:var(--blue);color:var(--blue)}
+  .guide .more{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .rec{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px}
+  .rec .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+  .rec .meta{color:var(--muted);font-size:12.5px}
+  .rec input[type=text]{width:100%;margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#FEF3C7;color:var(--amber)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+  .chip{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .c-pending{background:#E0E7FF;color:#3730A3}.c-syncing{background:#DBEAFE;color:#1D4ED8}
+  .c-retrying{background:#FEF3C7;color:var(--amber)}.c-conflict{background:#FEE2E2;color:var(--red)}
+  .c-review{background:#FFEDD5;color:#C2410C}.c-synced{background:#DCFCE7;color:var(--green)}
+  .c-resolved{background:#EDE9FE;color:var(--violet)}.c-quarantined{background:#E5E7EB;color:#374151}
+  .counts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .counts .chip{font-size:12px}
+  .banner{border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:13px}
+  .banner.off{background:#FEF2F2;color:var(--red);border:1px solid #FECACA}
+  .banner.key{background:#FFF7ED;color:#9A3412;border:1px solid #FED7AA}
+  .banner.info{background:#EFF6FF;color:#1E40AF;border:1px solid #BFDBFE}
+  .q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:9px;background:#fff}
+  .q.conflict{border-color:#FCA5A5;background:#FFFBFB}
+  .q .head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .q .title{font-weight:700}
+  .q .reason{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .q details{margin-top:6px;font-size:12px;color:var(--muted)}
+  .q code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#F3F4F6;padding:1px 5px;border-radius:5px;word-break:break-all}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .cmp>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;background:#fff}
+  .cmp h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .cmp .diff{background:#FEF9C3;border-radius:4px;padding:0 3px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .empty{color:var(--muted);padding:12px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+  .ctl{display:flex;flex-direction:column;gap:8px}
+  .ctl .grp{border-top:1px solid var(--line);padding-top:8px}
+  .ctl .grp:first-child{border-top:0;padding-top:0}
+  .ctl label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+  .arm{outline:2px solid var(--amber);outline-offset:1px}
+  #log{background:#0F172A;color:#CBD5E1;border-radius:10px;padding:10px;height:230px;overflow:auto;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  #log .client{color:#93C5FD}#log .ok{color:#86EFAC}#log .warn{color:#FCD34D}#log .srv{color:#C4B5FD}
+  .kv{font-size:12.5px;color:var(--muted)}
+  footer{padding:6px 22px 28px;color:var(--muted);font-size:12px}
+  .legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sync Center demo</h1>
+    <div class="sub">Offline queue · idempotent replay · version conflicts · mock data only</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="toggle"><span class="pill" id="netLabel">ONLINE</span>
+    <button class="switch on" id="netSwitch" aria-label="Toggle connectivity" role="switch" aria-checked="true"></button></div>
+  <button class="btn" id="resetBtn">Reset demo</button>
+</header>
+
+<main>
+  <!-- Column 1: guide + manager app -->
+  <section>
+    <div class="card guide">
+      <h2><span class="num">?</span>Guided walkthrough</h2>
+      <ol id="steps"></ol>
+      <div class="more">Then try the controls on the right: drop a response, force a 5xx, reject a write, corrupt a queued row, or remove the key.</div>
+    </div>
+    <div class="card">
+      <h2><span class="num">1</span>Manager app (local view)</h2>
+      <div class="kv" id="cursorInfo"></div>
+      <div id="records" style="margin-top:8px"></div>
+      <div class="rec">
+        <div class="top"><span>New order</span></div>
+        <div class="row" style="margin-top:6px">
+          <select id="newTable"><option>1</option><option>2</option><option>3</option><option>5</option><option>6</option></select>
+          <select id="newItems"><option>Tea, Kebab plate</option><option>Shawarma, Fries</option><option>Lentil soup, Salad</option></select>
+          <button class="btn primary small" id="placeBtn">Place order</button>
+        </div>
+        <div class="meta" style="margin-top:6px">Writes go to the local queue first, whether or not you are online.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Column 2: Sync Center -->
+  <section>
+    <div class="card">
+      <h2><span class="num">2</span>Sync Center</h2>
+      <div id="banners"></div>
+      <div class="counts" id="counts"></div>
+      <div id="queue"></div>
+      <div id="quarantine"></div>
+      <div class="row" style="margin-top:8px"><button class="btn small" id="syncNow">Sync now</button><button class="btn small" id="clearBtn">Clear finished</button></div>
+    </div>
+  </section>
+
+  <!-- Column 3: server + controls + log -->
+  <section>
+    <div class="card">
+      <h2><span class="num">3</span>Fake server and controls</h2>
+      <div class="ctl">
+        <div class="grp">
+          <label>Server records (source of truth)</label>
+          <div id="serverRecs"></div>
+        </div>
+        <div class="grp">
+          <label>Simulate another device</label>
+          <div class="row">
+            <button class="btn small" id="colEdit">Colleague edits #1001</button>
+            <button class="btn small" id="colDel">Colleague removes #1002</button>
+          </div>
+        </div>
+        <div class="grp">
+          <label>Inject a failure into the next request</label>
+          <div class="row">
+            <button class="btn small" id="injDrop">Lose the response</button>
+            <button class="btn small" id="inj503">Server error (503)</button>
+            <button class="btn small" id="inj422">Reject (422)</button>
+          </div>
+          <div class="meta" id="injState" style="margin-top:5px;font-size:12px;color:var(--muted)">No failure armed.</div>
+        </div>
+        <div class="grp">
+          <label>Local storage</label>
+          <div class="row">
+            <button class="btn small" id="corruptBtn">Corrupt a queued row</button>
+            <button class="btn small" id="keyBtn">Remove queue key</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Request log</h2>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  A simulation for explanation only. All data is mock data, generated in your browser. The queue rows are really encrypted with AES-256-GCM using the Web Crypto API when your browser provides it. No network requests are made.
+  <div class="legend">
+    <span class="chip c-pending">Pending</span><span class="chip c-syncing">Syncing</span><span class="chip c-retrying">Retrying</span><span class="chip c-conflict">Conflict</span><span class="chip c-review">Needs review</span><span class="chip c-synced">Synced</span><span class="chip c-resolved">Resolved</span><span class="chip c-quarantined">Quarantined</span>
+  </div>
+</footer>
+<script src="sync-center.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
